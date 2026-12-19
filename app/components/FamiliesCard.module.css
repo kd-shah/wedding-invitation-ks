@@ -1,0 +1,27 @@
+.text {
+  position: absolute;
+  left: 11cqw;
+  right: 11cqw;
+  top: 32cqh;
+  text-align: center;
+}
+
+.intro {
+  font-size: 4.1cqw;
+  margin: 0 0 3.4cqh;
+}
+
+.who {
+  font-size: 9.3cqw;
+  text-transform: uppercase;
+}
+
+.with {
+  font-size: 2.5cqw;
+  margin: 1.2cqh 0;
+}
+
+.parents {
+  font-size: 3.9cqw;
+  margin: 3.4cqh 0 0;
+}

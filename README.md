@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kunal & Stuti — Wedding Invitation
 
-## Getting Started
-
-First, run the development server:
+A mobile-first wedding invitation: one tall page of 9:16 cards that guests scroll on
+their phone, rebuilt from `Reference assets Weeding guide.pdf`.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # http://localhost:3000
+npm run build   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open it on a phone (or a 390×844 device frame in DevTools) — every card is sized to
+fit one phone screen.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## The cards
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| # | Card | What moves |
+|---|------|-----------|
+| 1 | Shri Ganesh + shloka | shloka fades in **word by word**; the painting eases in |
+| 2 | Rolled scroll, `K ∣ S` monogram | **tap** the scroll to unroll it; **tap the date** to download a calendar invite |
+| 3 | With the blessings of | bells drop in, lotuses rise |
+| 4 | The families | artwork grows in, names rise |
+| 5 | The celebrations | **swipe** the row sideways, **tap** a card to open it full screen |
+| 6 | Pre-wedding shoot | **swipe** the row sideways |
+| 7 | RSVP | names and numbers rise in |
+| 8 | The venue | **tap** "Open in Google Maps" |
 
-## Learn More
+## Editing the details
 
-To learn more about Next.js, take a look at the following resources:
+Everything editable lives in **`lib/data.ts`** — names, dates, times, venues, colour
+themes, RSVP contacts, the shloka. Change a value and the card updates.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Adding the pre-wedding photos
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Drop the image files into `public/photos/`.
+2. List them in `preWeddingPhotos` in `lib/data.ts`:
 
-## Deploy on Vercel
+```ts
+export const preWeddingPhotos: Photo[] = [
+  { src: "/photos/01.jpg", alt: "Kunal and Stuti" },
+  { src: "/photos/02.jpg" },
+  // ...
+];
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Any entry left as `{}` renders as a clearly marked empty frame, which is what the six
+slots show today — no photos were supplied.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Still to fill in
+
+- **RSVP phone numbers** — `rsvp.contacts` in `lib/data.ts`. Each empty `phone`
+  renders a dashed *add number* chip so nothing silently ships as a fake number.
+  Filling one in turns it into a tappable `tel:` link.
+- **Function times** — only "11th morning" (Haldi) and "11th night" (Sangeet) were
+  specified. The rest follow the reference card's timings; confirm or change them.
+- **Colour themes** — carried over from the reference card. Swap `theme.dots` and
+  `theme.label` for your own dress codes.
+
+## The artwork
+
+Every piece of art is **cut out of the reference PDF** — nothing was generated,
+redrawn or replaced. `public/art/` holds the cut-outs:
+
+| File | Cut from |
+|------|----------|
+| `ganesh-card.webp` | card 1, with the printed shloka lifted off so it can be set live |
+| `scroll-floral-tl/br.webp`, `scroll-rod.webp` | card 2 |
+| `blessings-bells.webp`, `blessings-lotus.webp` | card 3 |
+| `families-art.webp` | card 4 |
+| `fn-mehndi/haldi/sangeet/shubh.webp` | the four function cards |
+| `rsvp-art.webp`, `venue-art.webp` | cards 9 and 10 |
+
+The printed sample text was removed two ways: on the flat-cream cards the cream
+(`#fbf5e5`) was keyed to transparent and the old text areas erased; on the Ganesh
+card, which sits on a watercolour wash, the glyphs were diffusion-inpainted so the
+wash behind them stayed intact. The page background is that same `#fbf5e5`, so every
+cut-out sits on it seamlessly.
+
+The extraction scripts are in `../_work/` (`extract.py`, `build_cards.py`,
+`ganesh.py`) if any piece ever needs re-cutting at a different crop.
+
+### One known mark in the source art
+
+The bottom-right peony on card 2 has a faint vertical seam about 84% across the
+flower. That seam is in the reference PDF itself (it appears identically on both
+copies of that card, at x=973 of 1164), not something introduced here — the artwork
+is reproduced exactly as supplied.

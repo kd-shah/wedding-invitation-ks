@@ -1,0 +1,59 @@
+.bells {
+  left: 70.2cqw;
+  top: 0;
+  width: 18.6cqw;
+}
+
+.lotus {
+  left: 8.2cqw;
+  bottom: 0;
+  width: 84.5cqw;
+}
+
+.text {
+  position: absolute;
+  left: 7cqw;
+  right: 7cqw;
+  top: 38.5cqh;
+  text-align: center;
+}
+
+.lead {
+  font-size: 4.6cqw;
+  margin: 0 0 3.4cqh;
+}
+
+.group + .group {
+  margin-top: 4.4cqh;
+  padding-top: 4.4cqh;
+  position: relative;
+}
+
+.group + .group::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 14cqw;
+  height: 1px;
+  background: var(--gold-line);
+  opacity: 0.75;
+}
+
+.side {
+  font-size: 2.5cqw;
+  letter-spacing: 0.26em;
+  margin: 0 0 1.5cqh;
+}
+
+.who {
+  font-size: 5.3cqw;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+}
+
+.and {
+  font-size: 2.4cqw;
+  margin: 0.8cqh 0;
+}

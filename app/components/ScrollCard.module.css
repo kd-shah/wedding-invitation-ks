@@ -1,0 +1,224 @@
+/* Geometry traced from the reference card: the rods and the paper sit where
+   they were printed, and the closed scroll shows only the monogram. */
+
+.floralTl {
+  left: 0;
+  top: 0;
+  width: 55.9cqw;
+}
+
+.floralBr {
+  right: 0;
+  bottom: 0;
+  width: 51cqw;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.scroll {
+  --h: 17.65cqh;
+  position: absolute;
+  left: 13.1cqw;
+  top: 25.4cqh;
+  width: 73.7cqw;
+  height: calc(var(--h) + 6.1cqh);
+  transition: height 1.15s cubic-bezier(0.28, 0.9, 0.3, 1);
+}
+
+.scroll.open {
+  --h: 54.2cqh;
+}
+
+/* invisible tap target over the whole rolled scroll */
+.tapTarget {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rod {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  display: block;
+  z-index: 5;
+  filter: drop-shadow(0 2px 3px rgba(90, 72, 40, 0.28));
+  pointer-events: none;
+}
+
+.rodTop {
+  top: 0;
+}
+
+/* the bottom rod travels down as the paper unrolls */
+.rodBottom {
+  top: calc(var(--h) + 1.85cqh);
+  transition: top 1.15s cubic-bezier(0.28, 0.9, 0.3, 1);
+}
+
+.paper {
+  position: absolute;
+  left: 7.4%;
+  width: 85.2%;
+  top: 3.05cqh;
+  height: var(--h);
+  background: var(--paper);
+  overflow: hidden;
+  z-index: 4;
+  pointer-events: none;
+  transition: height 1.15s cubic-bezier(0.28, 0.9, 0.3, 1);
+  box-shadow:
+    inset 0 8px 12px -9px rgba(90, 72, 40, 0.5),
+    inset 0 -8px 12px -9px rgba(90, 72, 40, 0.5),
+    0 2px 7px -4px rgba(90, 72, 40, 0.35);
+}
+
+.paper::before,
+.paper::after {
+  /* soft fold shading down each long edge of the sheet */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2.4%;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.paper::before {
+  left: 0;
+  background: linear-gradient(90deg, rgba(150, 125, 80, 0.17), transparent);
+}
+
+.paper::after {
+  right: 0;
+  background: linear-gradient(270deg, rgba(150, 125, 80, 0.17), transparent);
+}
+
+.inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 6%;
+}
+
+.monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.4cqw;
+  font-family: var(--font-cinzel), serif;
+  font-size: 23cqw;
+  line-height: 1;
+  color: var(--olive);
+  height: 17.65cqh;
+  flex: none;
+}
+
+.monogram i {
+  width: 1px;
+  height: 9cqw;
+  background: var(--gold);
+  opacity: 0.7;
+  display: block;
+}
+
+/* everything below the monogram is clipped until the scroll unrolls */
+.reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(2cqh);
+  transition:
+    opacity 0.5s ease 0.45s,
+    transform 0.7s ease 0.45s;
+}
+
+.open .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.invite {
+  font-size: 3cqw;
+  letter-spacing: 0.33em;
+  margin: 0 0 2cqh;
+}
+
+.who {
+  font-size: 9.8cqw;
+}
+
+.and {
+  font-size: 2.6cqw;
+  margin: 0.8cqh 0;
+}
+
+.date {
+  margin-top: 2.3cqh;
+  font-size: 3.7cqw;
+  padding: 1.5cqh 4.4cqw;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.open .date {
+  pointer-events: auto;
+}
+
+.calHint {
+  margin-top: 1.1cqh;
+  font-size: 2.85cqw;
+}
+
+.venue {
+  margin: 1.3cqh 0 0;
+  font-size: 4.3cqw;
+  color: var(--ink);
+}
+
+.tapHint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 3.4cqh);
+  text-align: center;
+  font-size: 3.2cqw;
+  transition: opacity 0.45s ease;
+}
+
+/* the hint would sit over the bottom florals once unrolled */
+.open .tapHint {
+  opacity: 0;
+}
+
+.dot {
+  display: block;
+  width: 1.9cqw;
+  height: 1.9cqw;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  margin: 0 auto 1.4cqh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll,
+  .paper,
+  .rodBottom,
+  .reveal {
+    transition: none;
+  }
+}

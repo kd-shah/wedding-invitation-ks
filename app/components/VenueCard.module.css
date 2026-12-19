@@ -1,0 +1,33 @@
+.text {
+  position: absolute;
+  left: 12cqw;
+  right: 12cqw;
+  top: 21cqh;
+  text-align: center;
+}
+
+.title {
+  font-size: 10.6cqw;
+  text-transform: uppercase;
+  margin: 2.2cqh 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6cqh;
+}
+
+.addr {
+  font-size: 4.4cqw;
+  margin: 3.3cqh 0 0;
+}
+
+.note {
+  font-size: 4cqw;
+  margin: 2.6cqh 0 0;
+}
+
+.maps {
+  margin-top: 4cqh;
+  text-decoration: none;
+  font-size: 4.2cqw;
+  padding: 1.7cqh 5cqw;
+}

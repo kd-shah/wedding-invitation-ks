@@ -1,0 +1,26 @@
+.head {
+  position: absolute;
+  top: 10cqh;
+  left: 8cqw;
+  right: 8cqw;
+  text-align: center;
+}
+
+.title {
+  font-size: 9.2cqw;
+  margin: 1.2cqh 0 2cqh;
+}
+
+.rowWrap {
+  position: absolute;
+  top: 30cqh;
+  left: 0;
+  right: 0;
+}
+
+.hint {
+  position: absolute;
+  bottom: 6cqh;
+  left: 8cqw;
+  right: 8cqw;
+}

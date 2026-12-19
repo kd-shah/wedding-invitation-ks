@@ -1,0 +1,33 @@
+.head {
+  position: absolute;
+  top: 8cqh;
+  left: 8cqw;
+  right: 8cqw;
+  text-align: center;
+}
+
+.title {
+  font-size: 9.2cqw;
+  margin: 1.2cqh 0 2cqh;
+}
+
+.rowWrap {
+  position: absolute;
+  top: 26cqh;
+  left: 0;
+  right: 0;
+}
+
+.hint {
+  position: absolute;
+  bottom: 4.5cqh;
+  left: 8cqw;
+  right: 8cqw;
+}
+
+.times {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5cqh;
+  margin-top: 4.8cqw;
+}

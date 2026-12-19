@@ -16,7 +16,7 @@ fit one phone screen.
 | # | Card | What moves |
 |---|------|-----------|
 | 1 | Shri Ganesh + shloka | shloka fades in **word by word**; the painting eases in |
-| 2 | Rolled scroll, `K ∣ S` monogram | **tap** the scroll to unroll it; **tap the date** to download a calendar invite |
+| 2 | Rolled scroll, `K ∣ S` monogram | **tap** the scroll to unroll it and rose petals shower down; **tap the date** to download a calendar invite |
 | 3 | With the blessings of | bells drop in, lotuses rise |
 | 4 | The families | artwork grows in, names rise |
 | 5 | The celebrations | **swipe** the row sideways, **tap** a card to open it full screen |
@@ -64,6 +64,7 @@ redrawn or replaced. `public/art/` holds the cut-outs:
 |------|----------|
 | `ganesh-card.webp` | card 1, with the printed shloka lifted off so it can be set live |
 | `scroll-floral-tl/br.webp`, `scroll-rod.webp` | card 2 |
+| `petal-1…8.webp` | the guide PDF's own "Tap the scroll, petals fall" frame |
 | `blessings-bells.webp`, `blessings-lotus.webp` | card 3 |
 | `families-art.webp` | card 4 |
 | `fn-mehndi/haldi/sangeet/shubh.webp` | the four function cards |
@@ -76,7 +77,20 @@ wash behind them stayed intact. The page background is that same `#fbf5e5`, so e
 cut-out sits on it seamlessly.
 
 The extraction scripts are in `../_work/` (`extract.py`, `build_cards.py`,
-`ganesh.py`) if any piece ever needs re-cutting at a different crop.
+`ganesh.py`, `petals.py`) if any piece ever needs re-cutting at a different crop.
+
+### The petal shower
+
+`PetalShower.tsx` runs when the scroll opens. The eight petals are real cut-outs,
+found by connected-component search over the pink pixels of the guide PDF's
+petals-falling frame and filtered down to the ones sitting isolated on flat
+background. They are the only art in the project that is upscaled (2×) — that
+frame is small (540×960), and the petals render at roughly 10–20 px, so they still
+have headroom. Tuning lives in the component: `count` (28), `burst` (2.1 s), and
+the per-petal ranges in `makePetals`. About half the petals start with a negative
+animation delay so the card is already full the moment the scroll opens. The layer
+is `pointer-events: none`, is clipped by the card, and renders nothing under
+`prefers-reduced-motion`.
 
 ### One known mark in the source art
 

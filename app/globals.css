@@ -240,8 +240,18 @@ body {
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 1cqw 8cqw 2cqw;
-  margin: 0 -8cqw;
+  /* 8cqw of breathing room before the first card */
+  padding: 1cqw 0 2cqw 8cqw;
+}
+
+/* Browsers disagree about whether the inline-end padding of a flex scroll
+   container is scrollable, so the trailing inset is a spacer instead: the
+   4cqw row gap plus this 4cqw matches the 8cqw lead-in. */
+.row::after {
+  content: "";
+  flex: none;
+  inline-size: 4cqw;
+  block-size: 1px;
 }
 
 .row::-webkit-scrollbar {

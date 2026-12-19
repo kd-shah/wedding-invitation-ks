@@ -1,0 +1,67 @@
+.shower {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* The wrapper carries the fall; the petal inside carries the sway and the
+   spin, so the two motions never fight over `transform`. */
+.drop {
+  position: absolute;
+  top: -10cqh;
+  left: var(--x);
+  animation: fall var(--dur) linear var(--delay) both;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  9% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(124cqh);
+    opacity: 0;
+  }
+}
+
+.petal {
+  display: block;
+  width: var(--w);
+  height: auto;
+  animation:
+    sway var(--sway) ease-in-out var(--delay) infinite alternate,
+    spin var(--spin) linear var(--delay) infinite;
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(calc(var(--drift) * -0.5));
+  }
+  to {
+    transform: translateX(calc(var(--drift) * 0.5));
+  }
+}
+
+/* `rotate` is its own property, so it layers over the sway transform. */
+@keyframes spin {
+  from {
+    rotate: var(--r0);
+  }
+  to {
+    rotate: calc(var(--r0) + var(--turn));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shower {
+    display: none;
+  }
+}

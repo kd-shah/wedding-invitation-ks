@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { couple, wedding } from "@/lib/data";
+import { PetalShower } from "./PetalShower";
 import { Reveal } from "./Reveal";
 import styles from "./ScrollCard.module.css";
 
@@ -113,6 +114,8 @@ export function ScrollCard() {
           </p>
         </div>
       </Reveal>
+
+      <PetalShower active={open} />
     </div>
   );
 }
